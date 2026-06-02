@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotesSphere — Beautiful Premium Notes App</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-feather-alt"></i>
+            </div>
+            <span class="brand-name">NotesSphere</span>
+        </div>
+        <div class="header-actions">
+            <!-- Theme Toggle Button -->
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle dark and light theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside id="nav-menu" class="app-sidebar">
+            <nav class="sidebar-nav">
+                <ul class="sidebar-nav-list">
+                    <li class="sidebar-nav-item active" data-category="all">
+                        <button><i class="fas fa-th-large"></i>All Notes</button>
+                    </li>
+                    <li class="sidebar-nav-item" data-category="favorites">
+                        <button><i class="fas fa-star"></i>Favorites</button>
+                    </li>
+                    <li class="sidebar-divider"></li>
+                    <li class="sidebar-nav-item" data-category="work">
+                        <button><i class="fas fa-briefcase"></i>Work</button>
+                    </li>
+                    <li class="sidebar-nav-item" data-category="personal">
+                        <button><i class="fas fa-user"></i>Personal</button>
+                    </li>
+                    <li class="sidebar-nav-item" data-category="ideas">
+                        <button><i class="fas fa-lightbulb"></i>Ideas</button>
+                    </li>
+                    <li class="sidebar-divider"></li>
+                    <li class="sidebar-nav-item" data-category="archive">
+                        <button><i class="fas fa-archive"></i>Archive</button>
+                    </li>
+                    <li class="sidebar-nav-item" data-category="trash">
+                        <button><i class="fas fa-trash-alt"></i>Trash</button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Tags Sidebar Section -->
+            <div class="tags-section">
+                <h3 class="tags-title">Tags</h3>
+                <ul id="sidebar-tags" class="tags-list">
+                    <!-- Dynamic tag list will load here -->
+                    <li class="tag-item active" data-tag="all">All</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            
+            <!-- Utility controls (Search, filter, new note) -->
+            <section class="utility-bar">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-bar" class="search-input" placeholder="Search notes by title, content, or tags...">
+                </div>
+                
+                <div class="filter-sort-controls">
+                    <!-- Sort Selection -->
+                    <select id="sort-select" class="control-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="alphabetical">Alphabetical (A-Z)</option>
+                    </select>
+
+                    <!-- Add New Note Button -->
+                    <button id="btn-add-note" class="btn-create-note">
+                        <i class="fas fa-plus"></i>Create Note
+                    </button>
+                </div>
+            </section>
+
+            <!-- Pinned Notes Section -->
+            <section id="pinned-section" style="display: none;">
+                <h2 class="section-title"><i class="fas fa-thumbtack"></i> Pinned Notes</h2>
+                <div id="pinned-notes-grid" class="notes-grid"></div>
+            </section>
+
+            <!-- All Notes Section -->
+            <section id="notes-section">
+                <h2 class="section-title" id="notes-section-title"><i class="fas fa-sticky-note"></i> All Notes</h2>
+                <div id="notes-grid" class="notes-grid">
+                    <!-- Active Notes will load here dynamically -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Create/Edit Note Modal -->
+    <div id="note-modal" class="modal-overlay">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="modal-title" class="modal-title">Create New Note</h3>
+                <button id="modal-close" class="modal-close"><i class="fas fa-times"></i></button>
+            </header>
+            
+            <div class="modal-body">
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="note-form-title" class="form-label">Title</label>
+                    <input type="text" id="note-form-title" class="form-input" placeholder="Add a title...">
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="note-form-category" class="form-label">Category</label>
+                    <select id="note-form-category" class="form-select">
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="ideas">Ideas</option>
+                    </select>
+                </div>
+
+                <!-- Note Type Toggle (Text vs Checklist) -->
+                <div class="form-group">
+                    <label class="form-label">Note Format</label>
+                    <div style="display: flex; gap: 16px; align-items: center; margin-top: 4px;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.9rem;">
+                            <input type="radio" name="note-type" value="text" checked style="accent-color: var(--primary);"> Text Note
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 0.9rem;">
+                            <input type="radio" name="note-type" value="checklist" style="accent-color: var(--primary);"> Checklist
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Text Content Body -->
+                <div class="form-group" id="text-content-group">
+                    <label for="note-form-body" class="form-label">Content</label>
+                    <textarea id="note-form-body" class="form-textarea" placeholder="Start typing..."></textarea>
+                </div>
+
+                <!-- Checklist Body -->
+                <div class="form-group" id="checklist-content-group" style="display: none;">
+                    <label class="form-label">Checklist Items</label>
+                    <div class="checklist-builder">
+                        <div class="checklist-builder-row">
+                            <input type="text" id="new-todo-item" class="form-input" style="flex: 1;" placeholder="Add item...">
+                            <button id="btn-add-todo" class="btn-primary" style="padding: 10px 14px;"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <ul id="todo-items-list" class="checklist-builder-list">
+                            <!-- Items built will go here -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Color Palette -->
+                <div class="form-group">
+                    <label class="form-label">Color Style</label>
+                    <div class="color-picker-container" id="color-picker">
+                        <button class="color-option selected color-default" data-color="default" style="background: var(--note-default);"></button>
+                        <button class="color-option color-blue" data-color="blue" style="background: var(--note-blue);"></button>
+                        <button class="color-option color-green" data-color="green" style="background: var(--note-green);"></button>
+                        <button class="color-option color-yellow" data-color="yellow" style="background: var(--note-yellow);"></button>
+                        <button class="color-option color-red" data-color="red" style="background: var(--note-red);"></button>
+                        <button class="color-option color-purple" data-color="purple" style="background: var(--note-purple);"></button>
+                        <button class="color-option color-orange" data-color="orange" style="background: var(--note-orange);"></button>
+                        <button class="color-option color-teal" data-color="teal" style="background: var(--note-teal);"></button>
+                    </div>
+                </div>
+
+                <!-- Tags Input -->
+                <div class="form-group">
+                    <label for="note-form-tags" class="form-label">Tags (Comma-separated)</label>
+                    <div class="tags-input-container">
+                        <div id="tags-badges" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                        <input type="text" id="note-form-tags" class="tags-input-field" placeholder="Add tags (e.g. todo, project, draft)">
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="modal-footer">
+                <button id="btn-cancel-note" class="btn-secondary">Cancel</button>
+                <button id="btn-save-note" class="btn-primary">Save Note</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
